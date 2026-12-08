@@ -319,6 +319,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "la-bande",
+    title: { en: "La Bande", fr: "La Bande" },
+    kind: { en: "Group story game, iOS, Android and web (formerly WeChoose)", fr: "Jeu d’histoire en groupe, iOS, Android et web (ex-WeChoose)" },
+    when: "2025–2026",
+    badge: { en: "In development, playable on the dev server", fr: "En développement, jouable sur le serveur de dev" },
+    summary: {
+      en: "Your crew plays a comic-book story together. Each step offers three choices, everyone votes, and the majority decides what happens next. An LLM writes the free stories and an image model draws each step as a comic panel.",
+      fr: "Votre bande joue une histoire en BD. Chaque étape propose trois choix, tout le monde vote, et la majorité décide de la suite. Un LLM écrit les histoires libres et un modèle d’image dessine chaque étape en case de BD.",
+    },
+    bullets: {
+      en: [
+        "15 serverless services on AWS talk only through EventBridge events: no service calls another or reads another’s DynamoDB table. Each one lives in its own repo and deploys with AWS CDK.",
+        "In every service, one Lambda writes to DynamoDB and a stream trigger publishes the events, so delivery stays idempotent. An S3 event lake and a Step Functions replayer can replay any event.",
+        "Amazon Bedrock (Nova Lite) writes the stories and FLUX draws the panels. I prototyped on the OpenAI API, then moved text generation to Bedrock to cut model costs.",
+        "The Expo app and the Next.js web app share one TypeScript client library: chat per step, coins and powers, in-app purchases with RevenueCat, push notifications, live updates over WebSocket.",
+        "GitHub Actions on a self-hosted spot runner deploy each service to dev with a smoke test, and a release train promotes it to prod. An EventCatalog site documents every event.",
+      ],
+      fr: [
+        "15 services serverless sur AWS communiquent uniquement par événements EventBridge : aucun service n’en appelle un autre ni ne lit la table DynamoDB d’un autre. Chacun a son dépôt et se déploie avec AWS CDK.",
+        "Dans chaque service, une Lambda écrit dans DynamoDB et un trigger sur le stream publie les événements, pour une livraison idempotente. Un event lake S3 et un replayer Step Functions rejouent n’importe quel événement.",
+        "Amazon Bedrock (Nova Lite) écrit les histoires et FLUX dessine les cases. J’ai prototypé sur l’API OpenAI, puis migré la génération de texte vers Bedrock pour réduire les coûts.",
+        "L’app Expo et l’app web Next.js partagent une même librairie client TypeScript : chat par étape, pièces et pouvoirs, achats intégrés avec RevenueCat, notifications push, mises à jour en direct par WebSocket.",
+        "GitHub Actions sur un runner spot auto-hébergé déploie chaque service en dev avec un smoke test, puis un release train le promeut en prod. Un site EventCatalog documente chaque événement.",
+      ],
+    },
+    tags: ["Expo", "Next.js", "AWS CDK", "EventBridge", "DynamoDB", "Lambda", "Bedrock", "Cognito", "GitHub Actions"],
+    media: [
+      { type: "image", src: "/projects/la-bande/signin.jpg", alt: { en: "La Bande login screen: “Your friends. One story. One panel a day.”", fr: "Écran de connexion de La Bande : « Vos amis. Une histoire. Une case par jour. »" }, width: 1262, height: 789 },
+      { type: "image", src: "/projects/la-bande/play-step.jpg", alt: { en: "La Bande story screen: the comic panel of step 3, the story so far on the left and the crew chat on the right", fr: "Écran d’histoire de La Bande : la case BD de l’étape 3, l’histoire jusqu’ici à gauche et le chat de la bande à droite" }, width: 1242, height: 776 },
+      { type: "image", src: "/projects/la-bande/shop.jpg", alt: { en: "La Bande shop: try hats on your avatar, your coin balance and the ways to earn coins", fr: "Boutique de La Bande : essayer des chapeaux sur son avatar, le solde de pépètes et les façons d’en gagner" }, width: 1242, height: 776 },
+    ],
+    links: [
+      { label: { en: "Play the dev version", fr: "Jouer à la version de dev" }, href: "https://main.d261tid3on75sq.amplifyapp.com/" },
+    ],
+  },
+  {
     slug: "hub-health",
     title: { en: "HUB-Health", fr: "HUB-Health" },
     kind: { en: "Medical screening models, team of three", fr: "Modèles de dépistage médical, équipe de trois" },
@@ -374,29 +410,6 @@ export const projects: Project[] = [
       { label: { en: "Source on GitHub", fr: "Code sur GitHub" }, href: "https://github.com/Axoloot/FundyEIP" },
     ],
   },
-  {
-    slug: "wechoose",
-    title: { en: "WeChoose", fr: "WeChoose" },
-    kind: { en: "Personal mobile app", fr: "App mobile perso" },
-    when: "2025–2026",
-    summary: {
-      en: "Interactive stories with generative narration: the reader makes the choices, an LLM writes what happens next.",
-      fr: "Des histoires interactives à narration générative : le lecteur fait les choix, un LLM écrit la suite.",
-    },
-    bullets: {
-      en: [
-        "Expo / React Native app on a serverless AWS backend, deployed with AWS CDK.",
-        "Prototyped on the OpenAI API, then moved generation to AWS Bedrock to cut model costs.",
-      ],
-      fr: [
-        "App Expo / React Native sur un back-end AWS serverless, déployé avec AWS CDK.",
-        "Prototype sur l’API OpenAI, puis génération migrée vers AWS Bedrock pour réduire les coûts.",
-      ],
-    },
-    tags: ["Expo", "React Native", "AWS CDK", "Cognito", "Bedrock"],
-    media: [],
-    links: [],
-  },
 ];
 
 export type SkillGroup = { title: L; lead: string[]; other: string[]; proof: L };
@@ -443,7 +456,7 @@ export const skills: { automate: SkillGroup[]; host: SkillGroup[]; secure: Skill
     {
       title: { en: "Serverless & events", fr: "Serverless & événements" },
       lead: ["AWS Lambda", "EventBridge"], other: ["Step Functions", "SQS/SNS", "API Gateway"],
-      proof: { en: "Fully serverless, event-driven architecture at Sézame.", fr: "Architecture serverless et événementielle chez Sézame." },
+      proof: { en: "Fully serverless, event-driven architecture at Sézame and in La Bande.", fr: "Architecture serverless et événementielle chez Sézame et dans La Bande." },
     },
     {
       title: { en: "SRE & observability", fr: "SRE & observabilité" },
